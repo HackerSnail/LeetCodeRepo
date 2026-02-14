@@ -1,0 +1,204 @@
+C++ 刷题必踩坑点总结（超实用）
+1. int 溢出（你刚才踩的就是这个！）
+int 只有 32 位：-2^31 ~ 2^31-1
+计算 res = res * 10 + digit 必炸
+正确做法
+cpp
+long long res = 0;
+凡是累加、拼接数字、乘来乘去，一律 long long
+2. 负数除法 / 取余行为和 Java 不一样
+C++ 向 0 取整
+不要依赖负数取余，容易错
+3. 数组不初始化，里面是随机数
+局部数组：int a[1000]; 里面全是垃圾值
+要清零：
+cpp
+memset(a, 0, sizeof(a));
+4. memset 只能稳妥赋值 0 /-1
+cpp
+memset(a, 0, sizeof a);   // ✅
+memset(a, -1, sizeof a);  // ✅
+memset(a, 1, sizeof a);  // ❌ 错！不是全1
+5. sizeof(指针) 永远是 8（64 位机）
+cpp
+void f(int a[]) {
+    cout << sizeof(a);  // 输出 8，不是数组长度！
+}
+6. 循环边界多 1 / 少 1
+for (int i=0; i<=n; i++)
+for (int i=0; i<n; i++)
+字符串、数组题 80% 错在这里。
+7. char c = '123'; 错到离谱
+单引号只能放一个字符！
+8. isdigit() 必须传 unsigned char
+cpp
+char c = -1;
+isdigit(c); // ❌ 直接崩
+9. 字符串 substr(起始位置, 长度)
+不是 substr (l, r)！
+cpp
+s.substr(pos, len);
+10. 循环里反复创建变量，效率爆炸
+cpp
+for(...) {
+    vector<int> v;
+}
+能放外面就放外面。
+11. cin/cout 大数据会 TLE（超时）
+解决办法（写在 main 最上面）
+cpp
+ios::sync_with_stdio(false);
+cin.tie(nullptr);
+12. 优先队列默认是大根堆
+要小根堆必须写：
+cpp
+priority_queue<int, vector<int>, greater<int>> pq;
+13. unordered_map 遍历不能改 key
+cpp
+auto& p = *it;
+p.first = 10; // ❌ 错！key 不能改
+14. 函数里开大数组直接栈溢出
+cpp
+void f() {
+    int a[1000000]; // ❌ 栈炸了
+}
+用 vector
+或开全局
+15. 全局变量不初始化 = 0
+局部变量不初始化 = 随机垃圾
+16. 传参尽量用引用 &
+cpp
+void f(vector<int> v) // 拷贝一整份，慢死
+void f(vector<int>& v) // ✅ 快
+17. sort 比较器必须定义严格弱序
+错误示范：
+cpp
+bool cmp(int a,int b){ return a >= b; }
+正确：
+cpp
+bool cmp(int a,int b){ return a > b; }
+18. 空容器 top/front/back 直接 RE
+cpp
+stack<int> st;
+st.top(); // ❌ 崩溃
+19. 浮点数用 == 判断相等
+cpp
+if (a == 0.1) // ❌ 99% 错
+应该用
+cpp
+fabs(a - 0.1) < 1e-8
+20. 函数忘了 return，返回随机数
+尤其分支多的时候，比如你写 myAtoi 这种题。
+🎯 最最最核心 4 句口诀（背会少踩 80% 坑）
+数字拼接一定用 long long
+数组不开全局就 memset
+循环看边界，字符串看下标
+能传引用绝不传值
+如果你愿意，我可以再给你做一份「C++ 刷题万能模板（DFS/BFS/DP/ 二分 / 并查集 / 单调栈）」一页纸背完，大部分题直接套。
+C++ 刷题万能模板（DFS/BFS/DP/ 二分 / 并查集 / 单调栈
+C++ 刷题万能模板（背完直接套）
+全部最短、最稳、比赛 / 面试通用，配好注释，复制就能用。
+0. 万能头（写代码前必加）
+cpp
+#include <bits/stdc++.h>
+using namespace std;
+1. 二分查找（最常用模板）
+cpp
+// 找第一个 >= target 的位置
+int lower_bound(vector<int>& nums, int target) {
+    int l = 0, r = nums.size();
+    while (l < r) {
+        int mid = l + (r - l) / 2;
+        if (nums[mid] < target) l = mid + 1;
+        else r = mid;
+    }
+    return l;
+}
+2. DFS 模板（递归，图 / 二叉树 / 回溯）
+cpp
+// 以二维数组为例
+int dx[] = {-1,1,0,0};
+int dy[] = {0,0,-1,1};
+
+void dfs(vector<vector<int>>& grid, int x, int y, 
+         vector<vector<bool>>& vis) {
+    // 越界 / 已访问 / 不能走
+    if (x<0||y<0||x>=grid.size()||y>=grid[0].size()||vis[x][y])
+        return;
+    vis[x][y] = 1;  // 标记
+    // 四个方向
+    for(int d=0;d<4;d++)
+        dfs(grid, x+dx[d], y+dy[d], vis);
+}
+3. BFS 模板（最短路径必用）
+cpp
+int bfs(vector<vector<int>>& grid, int sx, int sy) {
+    int n = grid.size(), m = grid[0].size();
+    queue<tuple<int,int,int>> q;
+    vector<vector<bool>> vis(n, vector<bool>(m));
+    q.emplace(sx,sy,0);
+    vis[sx][sy] = 1;
+
+    int dx[]={-1,1,0,0}, dy[]={0,0,-1,1};
+    while(!q.empty()) {
+        auto [x,y,step] = q.front(); q.pop();
+        // 到达终点 return step;
+        for(int d=0;d<4;d++) {
+            int nx=x+dx[d], ny=y+dy[d];
+            if(nx>=0&&nx<n&&ny>=0&&ny<m&&!vis[nx][ny]) {
+                vis[nx][ny]=1;
+                q.emplace(nx,ny,step+1);
+            }
+        }
+    }
+    return -1;
+}
+4. 动态规划 DP 通用框架
+cpp
+int dp(vector<int>& nums) {
+    int n = nums.size();
+    // 1. 定义 dp 数组
+    vector<int> dp(n);
+    // 2. 初始化
+    dp[0] = nums[0];
+    // 3. 递推
+    for(int i=1;i<n;i++){
+        dp[i] = max(dp[i-1] + nums[i], nums[i]);
+    }
+    // 4. 答案
+    return *max_element(dp.begin(), dp.end());
+}
+5. 并查集 Union-Find（连通图）
+cpp
+struct DSU {
+    vector<int> fa;
+    DSU(int n) : fa(n) {
+        iota(fa.begin(), fa.end(), 0);
+    }
+    int find(int x) {
+        if(fa[x] != x) fa[x] = find(fa[x]);
+        return fa[x];
+    }
+    bool unite(int x,int y) {
+        x=find(x),y=find(y);
+        if(x==y) return 0;
+        fa[x]=y; return 1;
+    }
+};
+6. 单调栈模板（找下一个更大 / 更小）
+cpp
+// 下一个更大元素
+vector<int> nextGreater(vector<int>& nums) {
+    int n = nums.size();
+    vector<int> res(n,-1);
+    stack<int> st;
+    for(int i=0;i<n;i++){
+        while(!st.empty() && nums[st.top()] < nums[i]){
+            res[st.top()] = nums[i];
+            st.pop();
+        }
+        st.push(i);
+    }
+    return res;
+}
+

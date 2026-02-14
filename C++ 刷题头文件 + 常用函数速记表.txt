@@ -1,0 +1,115 @@
+一、万能头（最推荐）
+cpp
+#include <bits/stdc++.h>
+using namespace std;
+包含所有常用库，写题只写这一行就够。
+二、必须记住的头文件 & 用途
+1. 输入输出
+cpp
+#include <iostream>
+cin >> x 读入
+cout << x 输出
+printf("%d", x) 更快输出
+scanf("%d", &x) 更快读入
+2. 字符串
+cpp
+#include <string>
+#include <cctype>
+s.size() / s.length()
+s[i] 取字符
+s.substr(pos, len) 截取子串
+isdigit(c) 是否数字
+isalpha(c) 是否字母
+tolower(c) 转小写
+3. 动态数组 vector
+cpp
+#include <vector>
+vector<int> v
+v.push_back(x)
+v.pop_back()
+v.size()
+v.clear()
+遍历：
+cpp
+for (auto x : v) cout << x;
+4. 排序 / 最值
+cpp
+#include <algorithm>
+sort(v.begin(), v.end())
+sort(a, a + n) 数组排序
+reverse(v.begin(), v.end())
+max(a, b)
+min(a, b)
+swap(a, b)
+unique 去重
+5. 栈、队列、优先队列
+cpp
+#include <stack>
+#include <queue>
+stack：push top pop empty
+queue：push front back pop
+priority_queue：大根堆（默认）
+6. 哈希表、集合
+cpp
+#include <unordered_map>
+#include <unordered_set>
+unordered_map<int, int> mp
+mp[key] = value
+mp.count(key) 判断存在
+st.insert(x)
+st.count(x)
+7. 有序 set /map
+cpp
+#include <set>
+#include <map>
+内部红黑树，自动有序。
+8. 极值 & 数学
+cpp
+#include <climits>   // INT_MAX, INT_MIN
+#include <cmath>
+abs()
+sqrt()
+pow()
+floor() ceil()
+INT_MAX
+INT_MIN
+9. 初始化内存
+cpp
+#include <cstring>
+memset(a, 0, sizeof(a)) 清 0
+memset(a, -1, sizeof(a)) 置 - 1
+三、最常用代码模板（直接抄）
+1. 快读快写（比赛用）
+cpp
+ios::sync_with_stdio(false);
+cin.tie(0);
+2. 遍历字符串
+cpp
+for (char c : s) {
+
+}
+3. 遍历 vector
+cpp
+for (int x : v) {}
+for (auto& x : v) {}
+4. 遍历哈希表
+cpp
+for (auto& p : mp) {
+    cout << p.first << " " << p.second;
+}
+5. 数字转字符 / 字符转数字
+cpp
+int digit = c - '0';
+char c = '0' + num;
+6. 求数组和
+cpp
+int sum = accumulate(v.begin(), v.end(), 0);
+7. 结构体排序
+cpp
+struct Node {
+    int a, b;
+    bool operator<(const Node& other) const {
+        return a < other.a;
+    }
+};
+sort(v.begin(), v.end());

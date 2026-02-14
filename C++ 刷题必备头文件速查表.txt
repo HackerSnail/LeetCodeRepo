@@ -1,0 +1,40 @@
+C++ 刷题必备头文件速查表
+（背熟这张表，LeetCode / 算法比赛 99% 题目直接用）
+一、最常用（写题必带）
+cpp
+#include <iostream>   // 输入输出 cin, cout
+#include <string>     // string 类型
+#include <vector>     // 动态数组 vector
+#include <algorithm>  // sort, max, min, reverse, unique
+#include <climits>    // INT_MAX, INT_MIN
+#include <cmath>      // abs, sqrt, pow, log
+#include <cstring>    // memset, memcpy
+二、常用容器
+cpp
+#include <stack>      // 栈 stack
+#include <queue>      // 队列 queue, priority_queue
+#include <deque>      // 双端队列 deque
+
+#include <set>        // set（有序）
+#include <unordered_set> // 哈希集合
+
+#include <map>         // map（有序键值对）
+#include <unordered_map> // 哈希表
+三、字符串 / 字符处理
+cpp
+#include <cctype>     // isdigit, isalpha, tolower 等
+#include <sstream>    // 字符串分割、类型转换
+四、少见但有时要用
+cpp
+#include <list>           // 链表
+#include <numeric>        // accumulate 求和
+#include <bitset>         //  bitset 位运算
+二、刷题万能「万能头」（最爽）
+比赛 / 刷题直接写这一行，等于包含上面所有：
+cpp
+#include <bits/stdc++.h>
+几乎所有 OJ（洛谷、AcWing、牛客、LeetCode 环境）都支持。
+搭配：
+cpp
+using namespace std;
+写题最快。
