@@ -43,6 +43,7 @@
   ],
   "C_Cpp_Runner.linkerArgs": [],
   "C_Cpp_Runner.includePaths": [],
+
   "C_Cpp_Runner.includeSearch": [
     "*",
     "**/*"
@@ -61,5 +62,43 @@
   "C_Cpp_Runner.showCompilationTime": false,
   "C_Cpp_Runner.useLinkTimeOptimization": false,
   "C_Cpp_Runner.msvcSecureNoWarnings": false,
-  "java.project.explorer.showNonJavaResources": true
+  "java.project.explorer.showNonJavaResources": true,
+  "python-envs.defaultEnvManager": "ms-python.python:conda",
+  "python-envs.defaultPackageManager": "ms-python.python:conda",
+  "leetcode.filePath": {
+    "default": {
+      "folder": "${id}.${title}",
+      "filename": "Solution.${ext}",
+      "package": "${id}"
+    }
+  },
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-17",
+      "path": "E:\\jdk17",
+      "default": true
+    }
+  ],
+  // 1. 【核心】禁止扫描特定文件夹
+  // 告诉 Java 插件：除了 src 目录，其他所有常见的大文件夹（如 node_modules, .git, target, build 等）统统忽略，绝对不要进去扫描。
+  "java.import.exclusions": [
+    "**/node_modules/**",
+    "**/.metadata/**",
+    "**/archetype-resources/**",
+    "**/META-INF/**",
+    "**/target/**",
+    "**/build/**",
+    "**/.git/**",
+    "**/.vscode/**"
+  ],
+  // 2. 【核心】强制开启轻量模式
+  // 这会让插件不再尝试建立复杂的“项目工程索引”，而是把你打开的每个 .java 文件当成独立的脚本处理。
+  // 这对刷题（通常没有复杂依赖）是提升最大的设置。
+  // "java.server.launchMode": "LightWeight",
+  // 3. 关闭自动构建
+  // 刷题不需要保存时自动编译整个项目，这能省下大量 CPU。
+  
+  // 4. 限制内存（防止卡死电脑）
+  // 限制 Java 语言服务器最多只能用 1GB 内存，防止它失控。
+  "java.jdt.ls.vmargs": "-XX:+UseParallelGC -XX:GCTimeRatio=4 -XX:AdaptiveSizePolicyWeight=90 -Dsun.zip.disableMemoryMapping=true -Xmx1G -Xms100m"
 }
